@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUKUYIN AT TUKLASIN: Ano nga ba ang Deepfakes? | UP Baguio MIL Advocacy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+  :root {
+    --cream: #FAF5EA;
+    --parchment: #F1E8D5;
+    --indigo: #1B2A4A;
+    --indigo-dark: #111B33;
+    --terracotta: #B8422B;
+    --ochre: #D99B26;
+    --up-maroon: #7B1113;
+    --up-forest: #014421;
+    --ink: #23201E;
+    --muted: #5C554E;
+    --card-bg: #FFFDF8;
+    --border: #DFD2B8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--cream);
+    background-image: 
+      repeating-linear-gradient(45deg, rgba(184, 66, 43, 0.03) 0px, rgba(184, 66, 43, 0.03) 12px, transparent 12px, transparent 24px),
+      repeating-linear-gradient(-45deg, rgba(27, 42, 74, 0.03) 0px, rgba(27, 42, 74, 0.03) 12px, transparent 12px, transparent 24px);
+    color: var(--ink);
+    line-height: 1.65;
+  }
+
+  /* Cordillera Inabel Woven Border Strip */
+  .inabel-strip {
+    height: 14px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--up-maroon) 0px,
+      var(--up-maroon) 18px,
+      var(--ochre) 18px,
+      var(--ochre) 26px,
+      var(--indigo) 26px,
+      var(--indigo) 44px,
+      var(--cream) 44px,
+      var(--cream) 50px,
+      var(--terracotta) 50px,
+      var(--terracotta) 64px,
+      var(--up-forest) 64px,
+      var(--up-forest) 74px
+    );
+    border-bottom: 2px solid var(--indigo-dark);
+  }
+
+  /* Navigation */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 245, 234, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--indigo);
+  }
+
+  .brand-emblem {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--up-maroon), var(--terracotta));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    box-shadow: 0 3px 8px rgba(123, 17, 19, 0.25);
+    flex-shrink: 0;
+  }
+
+  .brand-text strong {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    line-height: 1.1;
+    color: var(--indigo);
+  }
+
+  .brand-text span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--up-maroon);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--indigo);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: var(--terracotta);
+  }
+
+  /* Language Toggle */
+  .lang-toggle {
+    display: inline-flex;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .lang-btn.active {
+    background: var(--indigo);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(27, 42, 74, 0.2);
+  }
+
+  /* Language Visibility Modes */
+  body.mode-tl .lang-en { display: none !important; }
+  body.mode-en .lang-tl { display: none !important; }
+
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(135deg, var(--indigo-dark) 0%, var(--indigo) 58%, #283C63 100%);
+    color: #fff;
+    padding: 4.5rem 1.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(217, 155, 38, 0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .badge-up {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(217, 155, 38, 0.5);
+    color: #F8D37E;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 1.15rem;
+    color: #FFFDF8;
+  }
+
+  .hero h1 span {
+    color: var(--ochre);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: #E3E8F2;
+    max-width: 620px;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .btn-primary {
+    background: var(--ochre);
+    color: var(--indigo-dark);
+    font-weight: 700;
+    padding: 0.85rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: #E8AC35;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-weight: 600;
+    padding: 0.85rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .hero-card {
+    background: rgba(255, 253, 248, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 18px;
+    padding: 1.75rem;
+    backdrop-filter: blur(6px);
+  }
+
+  .hero-card h3 {
+    font-family: 'Fraunces', serif;
+    color: #F8D37E;
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-stat-list {
+    list-style: none;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .hero-stat-list li {
+    background: rgba(17, 27, 51, 0.55);
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    border-left: 4px solid var(--terracotta);
+    font-size: 0.92rem;
+    color: #F1F5F9;
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem;
+  }
+
+  section {
+    margin-bottom: 4.5rem;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
+    border-left: 5px solid var(--terracotta);
+    padding-left: 1.1rem;
+  }
+
+  .section-kicker {
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--terracotta);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    color: var(--indigo);
+    line-height: 1.2;
+  }
+
+  /* Bilingual Text Blocks */
+  .bilingual-box {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .lang-en {
+    color: var(--ink);
+  }
+
+  .lang-tl {
+    color: #3D352E;
+    font-style: italic;
+    background: rgba(217, 155, 38, 0.1);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border-left: 3px solid var(--ochre);
+  }
+
+  body.mode-tl .lang-tl {
+    font-style: normal;
+    background: transparent;
+    padding: 0;
+    border-left: none;
+    color: var(--ink);
+  }
+
+  /* Mission & Vision Grid */
+  .mv-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 1.75rem;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.85rem;
+    box-shadow: 0 8px 24px rgba(27, 42, 74, 0.05);
+  }
+
+  .card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    color: var(--up-maroon);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .mission-goals {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .goal-item {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.15rem;
+  }
+
+  .goal-num {
+    display: inline-block;
+    background: var(--indigo);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+  }
+
+  .vision-card {
+    background: linear-gradient(165deg, var(--up-maroon) 0%, #560B0D 100%);
+    color: #FFFDF8;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .vision-card h3 {
+    color: #F8D37E;
+  }
+
+  .vision-card .lang-en {
+    color: #FFFDF8;
+    font-size: 1.05rem;
+  }
+
+  .vision-card .lang-tl {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FDE68A;
+    border-left-color: #F8D37E;
+  }
+
+  .up-seal-note {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.85rem;
+    color: #F3D2D2;
+  }
+
+  /* Importance Banner */
+  .importance-card {
+    background: var(--card-bg);
+    border: 2px solid var(--indigo);
+    border-radius: 18px;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .importance-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .pillar {
+    background: var(--parchment);
+    padding: 1rem 1.15rem;
+    border-radius: 12px;
+    border-top: 4px solid var(--terracotta);
+  }
+
+  .pillar strong {
+    display: block;
+    color: var(--indigo);
+    margin-bottom: 0.25rem;
+  }
+
+  /* Interactive Forensic Case Study (June 2025 Video) */
+  .forensic-wrapper {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .fb-post-card {
+    background: #fff;
+    border: 1px solid #CBD5E1;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+  }
+
+  .fb-header {
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .fb-user {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .fb-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #94A3B8;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+
+  .fb-meta strong {
+    display: block;
+    font-size: 0.92rem;
+    color: #0F172A;
+  }
+
+  .fb-meta span {
+    font-size: 0.78rem;
+    color: #64748B;
+  }
+
+  .fb-tag {
+    background: #FEE2E2;
+    color: #991B1B;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+
+  /* Reconstructed Scene Canvas with Interactive Hotspots */
+  .scene-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(180deg, #93A5B8 0%, #CBD5E1 48%, #475569 48%, #334155 100%);
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .scene-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hotspot {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    color: #fff;
+    border: 3px solid #fff;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 0 rgba(184, 66, 43, 0.7);
+    animation: pulse 2s infinite;
+    transition: transform 0.2s, background 0.2s;
+    z-index: 5;
+  }
+
+  .hotspot:hover, .hotspot.active {
+    transform: scale(1.18);
+    background: var(--indigo);
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(184, 66, 43, 0.75); }
+    70% { box-shadow: 0 0 0 12px rgba(184, 66, 43, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(184, 66, 43, 0); }
+  }
+
+  .fb-caption {
+    padding: 0.9rem 1.1rem;
+    background: #F8FAFC;
+    border-top: 1px solid #E2E8F0;
+    font-size: 0.85rem;
+    color: #334155;
+  }
+
+  .clue-inspector {
+    margin-top: 1rem;
+    background: var(--indigo-dark);
+    color: #fff;
+    padding: 1.15rem 1.25rem;
+    border-radius: 12px;
+    border-left: 5px solid var(--ochre);
+  }
+
+  .clue-inspector h4 {
+    color: var(--ochre);
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .clue-inspector p {
+    font-size: 0.92rem;
+    color: #E2E8F0;
+  }
+
+  /* 4-Step Walkthrough Tabs */
+  .steps-container {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    box-shadow: 0 8px 24px rgba(27, 42, 74, 0.06);
+  }
+
+  .step-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .step-tab {
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--indigo);
+    transition: all 0.2s;
+  }
+
+  .step-tab span {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--terracotta);
+  }
+
+  .step-tab.active {
+    background: var(--indigo);
+    color: #fff;
+    border-color: var(--indigo);
+  }
+
+  .step-tab.active span {
+    color: var(--ochre);
+  }
+
+  .step-panel {
+    display: none;
+  }
+
+  .step-panel.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-panel h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.35rem;
+    color: var(--indigo);
+    margin-bottom: 0.85rem;
+  }
+
+  .step-panel p {
+    margin-bottom: 0.9rem;
+    font-size: 0.98rem;
+  }
+
+  .step-takeaway {
+    background: #FEF3C7;
+    border-left: 4px solid var(--ochre);
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #78350F;
+    font-size: 0.92rem;
+  }
+
+  /* Functional Literacy Practice (Checklist + Quiz) */
+  .practice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .checklist-item:hover {
+    background: var(--parchment);
+  }
+
+  .checklist-item input {
+    margin-top: 0.25rem;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--up-forest);
+  }
+
+  .badge-earned {
+    display: none;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #DCFCE7;
+    border: 1px solid #16A34A;
+    color: #14532D;
+    border-radius: 10px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .quiz-q {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .quiz-q:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .quiz-q p {
+    font-weight: 700;
+    color: var(--indigo);
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  .quiz-options {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .quiz-btn {
+    text-align: left;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .quiz-btn:hover {
+    border-color: var(--indigo);
+  }
+
+  .quiz-btn.correct {
+    background: #DCFCE7;
+    border-color: #16A34A;
+    color: #14532D;
+    font-weight: 700;
+  }
+
+  .quiz-btn.wrong {
+    background: #FEE2E2;
+    border-color: #DC2626;
+    color: #7F1D1D;
+  }
+
+  .quiz-feedback {
+    margin-top: 0.45rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  /* Tandaan & References */
+  .tandaan-box {
+    background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-dark) 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 2.25rem;
+    border-bottom: 6px solid var(--ochre);
+  }
+
+  .tandaan-box h2 {
+    font-family: 'Fraunces', serif;
+    color: var(--ochre);
+    font-size: 1.85rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .tandaan-box p {
+    font-size: 1.05rem;
+    color: #F1F5F9;
+  }
+
+  .references-box {
+    margin-top: 2.5rem;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem 1.75rem;
+  }
+
+  .references-box h3 {
+    font-family: 'Fraunces', serif;
+    color: var(--indigo);
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .references-box ul {
+    list-style: none;
+    display: grid;
+    gap: 0.65rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .references-box li {
+    padding-left: 1.5rem;
+    text-indent: -1.5rem;
+  }
+
+  footer {
+    background: var(--indigo-dark);
+    color: #CBD5E1;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    font-size: 0.88rem;
+  }
+
+  footer strong {
+    color: var(--ochre);
+  }
+
+  @media (max-width: 880px) {
+    .hero-inner, .mv-grid, .forensic-wrapper, .practice-grid {
+      grid-template-columns: 1fr;
+    }
+    .importance-pillars {
+      grid-template-columns: 1fr;
+    }
+    .step-tabs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="inabel-strip"></div>
+
+<header>
+  <div class="nav-container">
+    <a href="#top" class="brand">
+      <div class="brand-emblem">UPB</div>
+      <div class="brand-text">
+        <strong>Tukuyin at Tuklasin</strong>
+        <span>UP Baguio • Media &amp; Information Literacy</span>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#misyon">Misyon at Bisyon</a>
+      <a href="#kahalagahan">Ano ang Deepfakes?</a>
+      <a href="#pagsusuri">4 Hakbang</a>
+      <a href="#pagsasanay">Suriin Mo!</a>
+    </nav>
+
+    <div class="lang-toggle" role="group" aria-label="Language switcher">
+      <button class="lang-btn active" onclick="setLang('both', this)">Bilingual</button>
+      <button class="lang-btn" onclick="setLang('tl', this)">Tagalog</button>
+      <button class="lang-btn" onclick="setLang('en', this)">English</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <div class="badge-up">🇵🇭 University of the Philippines Baguio • Literacy Advocacy</div>
+      <h1>TUKUYIN AT TUKLASIN: <span>ANO NGA BA ANG DEEPFAKES?</span></h1>
+      <p>
+        Isang praktikal at makabayang gabay para sa bawat Pilipino upang matukoy ang katotohanan, labanan ang mapanlinlang na AI media, at mapalakas ang kritikal na pag-iisip sa pang-araw-araw na buhay.
+      </p>
+      <div class="hero-actions">
+        <a href="#pagsusuri" class="btn-primary">Suriin ang Halimbawa (June 2025) →</a>
+        <a href="#misyon" class="btn-secondary">Basahin ang Misyon</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Gabay sa Mapanuring Pilipino</h3>
+      <ul class="hero-stat-list">
+        <li><strong>Para sa Ordinaryong Mamamayan:</strong> Malinaw na paliwanag kahit walang pormal na MIL training.</li>
+        <li><strong>Functional Literacy Focus:</strong> Sunod-sunod na hakbang upang sanayin ang pangangatwiran at kritikal na pag-iisip.</li>
+        <li><strong>Totoong Halimbawa:</strong> Pagsusuri sa viral June 2025 AI deepfake video sa social media.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<main>
+  <!-- MISSION & VISION -->
+  <section id="misyon">
+    <div class="section-header">
+      <span class="section-kicker">Adbokasiya ng Estudyante ng UP Baguio</span>
+      <h2>Misyon at Bisyon (Mission &amp; Vision)</h2>
+    </div>
+
+    <div class="mv-grid">
+      <div class="card">
+        <h3>🎯 MISSION (Misyon)</h3>
+        <div class="bilingual-box">
+          <p class="lang-en">
+            As a student of <strong>University of the Philippines Baguio</strong>, I shall make use of my Intellectual and Social Skills by sharing my knowledge on Media and Information Literacy, Reading and Writing skills, along with my Filipino values through the following goals:
+          </p>
+          <p class="lang-tl">
+            Bilang estudyante ng <strong>Unibersidad ng Pilipinas Baguio</strong>, gagamitin ko ang mga natutunan kong impormasyon at mga kasanayan kasabay ng aking pagiging Pilipino sa pamamaraang mga ito:
+          </p>
+        </div>
+
+        <div class="mission-goals">
+          <div class="goal-item">
+            <span class="goal-num">Layunin 1 • Ordinaryong Mamamayan</span>
+            <div class="bilingual-box">
+              <p class="lang-en">
+                For a normal ordinary Filipino to fully understand even without proper MIL education– the importance of decoding media contents and how to spot fake ones.
+              </p>
+              <p class="lang-tl">
+                Para maintindihan ng isang ordinaryong mamamayan, kahit na wala siyang MIL training– ang halaga ng pagtuklas ng midya at kung paanong malalaman kung ito ba ay peke o gawa ng AI.
+              </p>
+            </div>
+          </div>
+
+          <div class="goal-item">
+            <span class="goal-num">Layunin 2 • Functional Literacy</span>
+            <div class="bilingual-box">
+              <p class="lang-en">
+                For adults with Functional Literacy, to help them practice their Cognitive and Sociocultural Abilities by letting them engage in a practical step by step approach to boost their reasoning and critical thinking skills.
+              </p>
+              <p class="lang-tl">
+                Para sa mga adult na may Functional Literacy, upang matulungan silang sanayin ang kanilang kakayahan mag-isip at makipag ugnayan sa lipunan sa pamamagitan ng mga praktikal at sunod-sunod na hakbang na magpapalakas ng kanilang panunuri at kritikal na pag-iisip.
+              </p>
+            </div>
+          </div>
+
+          <div class="goal-item">
+            <span class="goal-num">Layunin 3 • Totoong Halimbawa</span>
+            <div class="bilingual-box">
+              <p class="lang-en">
+                To give real life text examples of deepfakes and acquaint Filipinos how to spot them when engaging with media contents in their everyday lives.
+              </p>
+              <p class="lang-tl">
+                Upang magbigay ng mga totoong halimbawa ng deepfakes at turuan ang mga Pilipino kung paano matutukoy ang mga ito kapag gumagamit o nagbabasa ng mga media content sa kanilang araw-araw na buhay.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card vision-card">
+        <div>
+          <h3>🌟 VISION (Bisyon)</h3>
+          <div class="bilingual-box">
+            <p class="lang-en">
+              To create a critically empowered Filipino society and help its citizens regardless of formal educational background, confidently discern truth, and navigate the digital world with critical thinking and integrity.
+            </p>
+            <p class="lang-tl">
+              Upang magtaguyod ng isang lipunan kung saan ang bawat mamamayan, may pormal man na pinag aralan o wala, ay may kakayahang matukoy ang katotohanan at siyasatin ang midya nang tapat at may talino.
+            </p>
+          </div>
+        </div>
+
+        <div class="up-seal-note">
+          <strong>Honor and Excellence • Dangal at Husay</strong><br>
+          Paglilingkod sa sambayanan sa pamamagitan ng mapanuring literasiya sa midya.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPORTANCE OF SPOTTING DEEPFAKES -->
+  <section id="kahalagahan">
+    <div class="section-header">
+      <span class="section-kicker">Bakit Ito Mahalaga?</span>
+      <h2>Importance of Spotting Deepfakes</h2>
+    </div>
+
+    <div class="importance-card">
+      <div class="bilingual-box">
+        <p class="lang-en">
+          It is important to understand that <strong>deepfakes are fake forms of media produced by AI</strong>. They can be anything from images, videos, sounds and so on. In a society where these kinds of media are being used as a weapon to control and manipulate public opinion with regards to political agenda and propaganda, it is within our best interests to become aware and critical of these fake media content, so that we may not be held prison by those powerful and we may remember what is right in times when we do not know who to believe.
+        </p>
+        <p class="lang-tl">
+          Mahalagang maintindihan na ang <strong>deepfakes ay peke at ginawa lamang ng AI</strong>. Maaaring ito ay litrato, bidyo, mga tunog at iba pa. Sa lipunan kung saan ginagamit ang deepfakes upang kontrolin ang opinyon ng masa, nakabubuti sa atin kung mananatili tayong may kamalayan at kritikal sa mga pekeng posts na ito, para na rin hindi tayo makulong sa mga mapanlinlang na may kapangyarihan, at upang maalala natin kung ano nga ba ang tama, sa mga oras na hindi tayo sigurado kung sino ang paniniwalaan.
+        </p>
+      </div>
+
+      <div class="importance-pillars">
+        <div class="pillar">
+          <strong>🖼️ Litrato, Bidyo at Tunog</strong>
+          Kayang gayahin ng AI ang mukha, boses, at galaw ng kahit sino upang magmukhang totoo.
+        </div>
+        <div class="pillar">
+          <strong>⚖️ Laban sa Propaganda</strong>
+          Ginagamit ito bilang sandata upang manipulahin ang opinyon ng masa sa mga isyung pampulitika.
+        </div>
+        <div class="pillar">
+          <strong>🛡️ Kalayaan sa Katotohanan</strong>
+          Ang kritikal na pag-iisip ang nagpapalaya sa atin mula sa panlilinlang ng mga may kapangyarihan.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO SPOT DEEPFAKES: INTERACTIVE CASE STUDY -->
+  <section id="pagsusuri">
+    <div class="section-header">
+      <span class="section-kicker">Praktikal at Sunod-Sunod na Hakbang</span>
+      <h2>How to Spot Deepfakes: Pagsusuri sa Viral June 2025 Post</h2>
+    </div>
+
+    <p style="margin-bottom: 1.5rem;">
+      Ngayon ay tuturuan ko kayo kung paano nga ba malalaman na ang isang midya post ay isang deepfake lamang. Nasa ibaba ang midya na gagamitin natin bilang halimbawa—ang Facebook post na nag-viral noong <strong>June 2025</strong> sa gitna ng kontrobersiya ng impeachment ni VP Sara Duterte. <em>I-click ang mga numerong palatandaan (1–5) sa larawan upang suriin ang mga ebidensya!</em>
+    </p>
+
+    <div class="forensic-wrapper">
+      <!-- Left: Interactive Visual Reconstruction of the June 2025 Viral Post -->
+      <div>
+        <div class="fb-post-card">
+          <div class="fb-header">
+            <div class="fb-user">
+              <div class="fb-avatar">?</div>
+              <div class="fb-meta">
+                <strong>Hindi Kilalang Account (Unverified Uploader)</strong>
+                <span>June 2025 • Public Facebook Post 🌐</span>
+              </div>
+            </div>
+            <span class="fb-tag">AI Deepfake Alert</span>
+          </div>
+
+          <div class="scene-stage" aria-label="Interactive illustration of viral June 2025 AI street interview">
+            <!-- SVG Stylized Street Scene matching the case study details -->
+            <svg class="scene-svg" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+              <!-- Street Background Buildings -->
+              <rect x="0" y="0" width="640" height="210" fill="#CBD5E1"/>
+              <rect x="15" y="25" width="120" height="170" fill="#94A3B8" rx="4"/>
+              <rect x="460" y="15" width="165" height="185" fill="#B8422B" opacity="0.85" rx="4"/>
+              <!-- Canopy / Stall -->
+              <polygon points="360,115 620,115 640,145 340,145" fill="#DC2626"/>
+              <polygon points="410,115 470,115 475,145 405,145" fill="#2563EB"/>
+              <!-- Road -->
+              <rect x="0" y="195" width="640" height="205" fill="#475569"/>
+              <line x1="0" y1="265" x2="640" y2="265" stroke="#94A3B8" stroke-width="3" stroke-dasharray="18 14"/>
+
+              <!-- Cloned Tricycles/Vehicles (Same shape, different colors) -->
+              <g transform="translate(30, 175)">
+                <rect x="0" y="15" width="68" height="58" rx="12" fill="#B91C1C"/>
+                <rect x="10" y="23" width="48" height="24" rx="4" fill="#1E293B"/>
+                <circle cx="16" cy="76" r="10" fill="#0F172A"/>
+                <circle cx="54" cy="76" r="10" fill="#0F172A"/>
+              </g>
+              <g transform="translate(135, 168) scale(0.85)">
+                <rect x="0" y="15" width="68" height="58" rx="12" fill="#1E293B"/>
+                <rect x="10" y="23" width="48" height="24" rx="4" fill="#94A3B8"/>
+                <circle cx="16" cy="76" r="10" fill="#0F172A"/>
+                <circle cx="54" cy="76" r="10" fill="#0F172A"/>
+              </g>
+              <g transform="translate(215, 178) scale(0.95)">
+                <rect x="0" y="15" width="68" height="58" rx="12" fill="#15803D"/>
+                <rect x="10" y="23" width="48" height="24" rx="4" fill="#1E293B"/>
+                <circle cx="16" cy="76" r="10" fill="#0F172A"/>
+                <circle cx="54" cy="76" r="10" fill="#0F172A"/>
+              </g>
+
+              <!-- Student Subject -->
+              <!-- Backpack straps & torso -->
+              <path d="M235 400 L248 255 Q315 240 385 255 L398 400 Z" fill="#F8FAFC"/>
+              <path d="M252 252 L245 400 L264 400 L270 250 Z" fill="#1E293B"/>
+              <path d="M365 250 L372 400 L390 400 L382 252 Z" fill="#1E293B"/>
+              <!-- Collar -->
+              <polygon points="288,246 318,272 346,246 330,238 304,238" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+              <!-- Distorted / Non-existent Uniform Patch & Text -->
+              <rect x="276" y="310" width="26" height="8" rx="2" fill="#64748B" opacity="0.7"/>
+              <polygon points="348,325 366,325 363,344 357,349 351,344" fill="#1B2A4A"/>
+              <circle cx="357" cy="335" r="4" fill="#D99B26"/>
+
+              <!-- Neck & Head -->
+              <rect x="302" y="205" width="32" height="42" rx="8" fill="#C68B63"/>
+              <ellipse cx="316" cy="162" rx="44" ry="54" fill="#D49A72"/>
+              <!-- Hair -->
+              <path d="M270 155 Q272 96 322 100 Q366 104 362 152 Q352 124 316 125 Q282 126 270 155 Z" fill="#1C1917"/>
+              <!-- Eyes & Serious Expression -->
+              <ellipse cx="297" cy="156" rx="6" ry="3.5" fill="#1C1917"/>
+              <ellipse cx="331" cy="156" rx="6" ry="3.5" fill="#1C1917"/>
+              <path d="M288 147 Q297 143 306 147" stroke="#1C1917" stroke-width="3" fill="none"/>
+              <path d="M322 147 Q331 143 340 147" stroke="#1C1917" stroke-width="3" fill="none"/>
+              <path d="M303 188 Q315 185 327 188" stroke="#7C2D12" stroke-width="3" fill="none"/>
+
+              <!-- Interviewer Microphone -->
+              <line x1="418" y1="400" x2="395" y2="302" stroke="#0F172A" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="392" cy="292" r="18" fill="#1E293B"/>
+              <rect x="383" y="312" width="24" height="18" rx="3" fill="#0F172A"/>
+
+              <!-- AI Generator Watermark ("Veo") -->
+              <text x="588" y="384" fill="#E2E8F0" opacity="0.78" font-family="sans-serif" font-size="16" font-weight="700">Veo</text>
+            </svg>
+
+            <!-- Interactive Forensic Hotspots -->
+            <button class="hotspot active" style="top: 48%; left: 14%;" onclick="inspectClue(1, this)" title="Clue 1: Magkakamukhang Behikulo">1</button>
+            <button class="hotspot" style="top: 78%; left: 53%;" onclick="inspectClue(2, this)" title="Clue 2: Logo sa Uniporme">2</button>
+            <button class="hotspot" style="top: 42%; left: 48%;" onclick="inspectClue(3, this)" title="Clue 3: Tono at Pananalita">3</button>
+            <button class="hotspot" style="top: 86%; left: 89%;" onclick="inspectClue(4, this)" title="Clue 4: AI Watermark (Veo)">4</button>
+            <button class="hotspot" style="top: 68%; left: 62%;" onclick="inspectClue(5, this)" title="Clue 5: Bias at Walang Ebidensya">5</button>
+          </div>
+
+          <div class="fb-caption">
+            <strong>Konteksto:</strong> Viral deepfake video ng isang estudyanteng Pilipino na nagsasalita laban sa impeachment ni VP Sara Duterte <em>(Source: Screenshot of public Facebook post, June 2025)</em>.
+          </div>
+        </div>
+
+        <div class="clue-inspector" id="clue-box">
+          <h4 id="clue-title">🔍 Palatandaan #1: Magkakamukhang Behikulo (Cloned Vehicles)</h4>
+          <p id="clue-desc">
+            Pansinin ang mga tricycle/behikulo sa likuran—magkakamukha lamang ang hugis ng mga dumadaang sasakyan at naiiba lamang sa kulay (pula, itim, berde). Hindi ito tumutugma sa totoong kalsada sa Pilipinas.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: 4-Step Guide Tabs -->
+      <div class="steps-container">
+        <div class="step-tabs" role="tablist">
+          <button class="step-tab active" onclick="showStep(1, this)">
+            <span>Una</span>
+            Sino ang Nag-post?
+          </button>
+          <button class="step-tab" onclick="showStep(2, this)">
+            <span>Ikalawa</span>
+            Konteksto
+          </button>
+          <button class="step-tab" onclick="showStep(3, this)">
+            <span>Ikatlo</span>
+            Motibasyon
+          </button>
+          <button class="step-tab" onclick="showStep(4, this)">
+            <span>Ikaapat</span>
+            Suriin ang Post
+          </button>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="step-panel active" id="step-1">
+          <h3>Una: Tukuyin kung sino ang nag-post.</h3>
+          <p>
+            Kung ating babalikan ang post na ito, <strong>hindi kilalang tao o personalidad</strong> ang nag-upload ng nasabing midya online. Marami rin siyang iba pang mga posts ngunit ito ang pinaka nag-viral. Ano kaya ang mahihinuha natin mula rito?
+          </p>
+          <p>
+            Mahalagang maintindihan na importanteng <strong>i-tsek muna ang kredibilidad</strong> ng nagpakalat ng midya bago natin ito paniwalaan o hindi. Dahil wala namang kahit anong impormasyon sa taong ito na magpapatunay o magpapatibay ng kanyang mga posts, maaaring pagdudahan kaagad ang midyang ito.
+          </p>
+          <div class="step-takeaway">
+            💡 Tanong sa Sarili: May kredibilidad ba ang nag-upload, o isa lamang itong anonymous account na walang mapagkakatiwalaang pinagmulan?
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-panel" id="step-2">
+          <h3>Ikalawa: Ano ang konteksto ng post?</h3>
+          <p>
+            Sa post na ito ipinapakita ang bidyo kung saan may isinagawang interview sa iba’t-ibang estudyante kung pabor ba sila sa impeachment ni VP Sara Duterte, at <strong>pare-pareho silang sumagot na hindi sila pabor</strong>.
+          </p>
+          <p>
+            Tungkol saan ang bidyo? Tungkol sa isang makapangyarihang tao sa bansa. Ano ang sabi sa interview? Sino ang pinapaboran? Kung pinapaboran ng bidyo ang bise-presidente ng Pilipinas, puwedeng maisip natin na <strong>may bias ito</strong>, dahil bakit pare-pareho ng opinyon ang mga estudyante? Higit pa roon, malalim at kontrobersyal na usapan ang isang impeachment trial—hindi opinyon ang kailangan natin kundi ang <strong>katotohanan at mga ebidensya lamang</strong>.
+          </p>
+          <div class="step-takeaway">
+            💡 Tanong sa Sarili: Bakit iisang panig lang ang ipinapakita? May inilalahad bang ebidensya o puro pare-parehong opinyon lamang?
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-panel" id="step-3">
+          <h3>Ikatlo: Alamin ang motibasyon.</h3>
+          <p>
+            Dahil alam na natin ang konteksto ng post, masusing alamin naman natin ang posibleng motibasyon nito. Naitanong natin kanina kung sino ang pinapaboran ng post at ang sabi natin ay maaaring may bias ito. Palaging magtanong at usisain ang sarili: <strong>maaari kayang ginawa ito upang manira o mangumbinsi? O ito ba ay nagsasabi ng purong katotohanan?</strong>
+          </p>
+          <p>
+            Dahil nabanggit na natin na walang ebidensya sa post at purong pare-parehong opinyon lamang, maaari nating isipin na may motibo nga ang post na ito. Iyon ay ang <strong>mangumbinsi ng mga Pilipino na huwag pumabor sa gagawing impeachment</strong>.
+          </p>
+          <div class="step-takeaway">
+            💡 Tanong sa Sarili: Sino ang makikinabang kapag naniwala ang publiko sa bidyong ito?
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step-panel" id="step-4">
+          <h3>Ikaapat: Suriin ang post.</h3>
+          <p>
+            Titignan lang natin nang mabuti ang bidyo. Ano-ano ang nakikita at naririnig mo? Normal ba ang lahat o may kakaibang mga bagay sa loob ng bidyo?
+          </p>
+          <p>
+            Pansinin ang mga <strong>behikulo</strong>, ang <strong>uniporme at logo nito</strong>. Hindi sila tumutugma sa mga alam natin at nakikita sa totoong buhay—magkamukha lang ang mga behikulong dumadaan, naiiba lamang sa kulay. Ang logo sa uniporme ay magkaiba, at kung susuriin ay <strong>walang eskwelahang mahahanap</strong>. Higit sa lahat, ang <strong>tono at pananalita</strong> ng mga estudyante ay pareho rin (at may AI watermark tulad ng <em>Veo</em>).
+          </p>
+          <div class="step-takeaway">
+            💡 Konklusyon: Ang lahat ng ito ay hindi normal kung kaya’t mahihinuha na gawa-gawa lamang ang buong bidyo. Hindi totoo ang interview, ang kanilang mga sagot, at ang lugar na pinangyarihan.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNCTIONAL LITERACY PRACTICE -->
+  <section id="pagsasanay">
+    <div class="section-header">
+      <span class="section-kicker">Pagsasanay sa Kritikal na Pag-iisip</span>
+      <h2>Suriin Mo! (Functional Literacy Interactive Practice)</h2>
+    </div>
+
+    <div class="practice-grid">
+      <!-- Interactive Daily Checklist -->
+      <div class="card">
+        <h3>✅ 4-Hakbang na Checklist Bago Mag-Share</h3>
+        <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 1rem;">
+          Lagyan ng tsek ang bawat hakbang upang sanayin ang iyong pang-araw-araw na panunuri sa social media:
+        </p>
+
+        <label class="checklist-item">
+          <input type="checkbox" class="mil-check" onchange="checkProgress()">
+          <span><strong>1. Sino ang nag-post?</strong> Sinuri ko kung may kredibilidad at tunay na pagkakakilanlan ang nag-upload.</span>
+        </label>
+
+        <label class="checklist-item">
+          <input type="checkbox" class="mil-check" onchange="checkProgress()">
+          <span><strong>2. Ano ang konteksto?</strong> Tinignan ko kung may pinapaboran ang post at kung may tunay na ebidensya.</span>
+        </label>
+
+        <label class="checklist-item">
+          <input type="checkbox" class="mil-check" onchange="checkProgress()">
+          <span><strong>3. Ano ang motibasyon?</strong> Inusisa ko kung ginawa lamang ito upang mangumbinsi, manira, o magpakalat ng propaganda.</span>
+        </label>
+
+        <label class="checklist-item">
+          <input type="checkbox" class="mil-check" onchange="checkProgress()">
+          <span><strong>4. Sinuri ko ba ang detalye?</strong> Pinagmasdan ko ang mukha, uniporme, logo, paligid, at boses kung may palatandaan ng AI.</span>
+        </label>
+
+        <div class="badge-earned" id="badge-earned">
+          🏆 Magaling! Handa ka nang tukuyin at tuklasin ang katotohanan laban sa deepfakes!
+        </div>
+      </div>
+
+      <!-- Mini Scenario Quiz -->
+      <div class="card">
+        <h3>🧠 Mabilisang Pagsusulit (Quick Check)</h3>
+
+        <div class="quiz-q">
+          <p>1. Nakakita ka ng viral street interview sa Facebook mula sa hindi kilalang page kung saan pare-pareho ang sagot at tono ng lahat ng ini-interview. Ano ang una mong dapat gawin?</p>
+          <div class="quiz-options">
+            <button class="quiz-btn" onclick="answerQuiz(this, false, 'q1')">I-share agad dahil marami nang likes at comments.</button>
+            <button class="quiz-btn" onclick="answerQuiz(this, true, 'q1')">Suriin muna ang kredibilidad ng nag-post at hanapin ang pinagmulan nito.</button>
+          </div>
+          <div class="quiz-feedback" id="q1"></div>
+        </div>
+
+        <div class="quiz-q">
+          <p>2. Sa pagsusuri sa June 2025 viral video, anong biswal na detalye ang nagpatunay na AI-generated lamang ito?</p>
+          <div class="quiz-options">
+            <button class="quiz-btn" onclick="answerQuiz(this, true, 'q2')">Magkakamukhang behikulo na nag-iba lang ng kulay at logo ng uniporme na walang totoong paaralan.</button>
+            <button class="quiz-btn" onclick="answerQuiz(this, false, 'q2')">Dahil maraming tao ang naglalakad sa kalsada.</button>
+          </div>
+          <div class="quiz-feedback" id="q2"></div>
+        </div>
+
+        <div class="quiz-q">
+          <p>3. Kapag ang isang midya ay tumatalakay sa kontrobersyal na isyu tulad ng impeachment, ano ang higit nating kailangan?</p>
+          <div class="quiz-options">
+            <button class="quiz-btn" onclick="answerQuiz(this, false, 'q3')">Mga bidyong puro opinyon na walang pinagbabatayan.</button>
+            <button class="quiz-btn" onclick="answerQuiz(this, true, 'q3')">Katotohanan, beripikadong impormasyon, at mga ebidensya.</button>
+          </div>
+          <div class="quiz-feedback" id="q3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TANDAAN & REFERENCES -->
+  <section id="tandaan">
+    <div class="tandaan-box">
+      <h2>📌 TANDAAN</h2>
+      <p>
+        Palaging magtanong, suriin ang mga detalye at siguruhing hindi peke, gamit ang mga hakbang na ating tinalakay. Kung hindi sigurado, maaaring mag-search muna—hindi kailangang paniwalaan agad o hindi. Ang pagkatuto at pag-unlad ay hindi mabilis na proseso, kaya huwag madaliin at ating siguraduhin, <strong>sapagkat ang katotohanan ay laging nasa atin, kailangan mo lang itong tuklasin.</strong>
+      </p>
+    </div>
+
+    <div class="references-box">
+      <h3>📚 Scholarly References (APA Format)</h3>
+      <ul>
+        <li>
+          Liebel, A. M. (2021). What Counts as Literacy in Health Literacy: Applying the Autonomous and Ideological Models of Literacy. <em>Literacy in Composition Studies</em>, 8(2), 123–135. https://doi.org/10.21623/1.8.2.7
+        </li>
+        <li>
+          Street, A. (2017, July). Brian Street, 1943–2017 [Obituary]. <em>Royal Anthropological Institute</em>. https://therai.org.uk/archives-and-manuscripts/obituaries/brian-street
+        </li>
+        <li>
+          Street, B. V. (2003). What's "new" in New Literacy Studies? Critical approaches to literacy in theory and practice. <em>Current Issues in Comparative Education</em>, 5(2), 77–91. https://doi.org/10.52214/cice.v5i2.11369
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    <strong>TUKUYIN AT TUKLASIN: ANO NGA BA ANG DEEPFAKES?</strong><br>
+    Isang Proyekto sa Media and Information Literacy • University of the Philippines Baguio
+  </p>
+</footer>
+
+<script>
+  // Language Switcher
+  function setLang(mode, btn) {
+    document.body.classList.remove('mode-tl', 'mode-en');
+    if (mode === 'tl') document.body.classList.add('mode-tl');
+    if (mode === 'en') document.body.classList.add('mode-en');
+
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Interactive Clues Data
+  const clues = {
+    1: {
+      title: "🔍 Palatandaan #1: Magkakamukhang Behikulo (Cloned Vehicles)",
+      desc: "Pansinin ang mga behikulo sa likuran—magkakamukha lamang ang hugis ng mga dumadaang sasakyan at naiiba lamang sa kulay. Hindi ito tumutugma sa totoong kalsada sa Pilipinas."
+    },
+    2: {
+      title: "🔍 Palatandaan #2: Pekeng Uniporme at Walang Eskwelahang Logo",
+      desc: "Ang logo at teksto sa uniporme ng estudyante ay magkaiba at malabo. Kung susuriin at hahanapin, walang totoong paaralan sa Pilipinas na may ganoong logo."
+    },
+    3: {
+      title: "🔍 Palatandaan #3: Pare-parehong Tono at Pananalita",
+      desc: "Sa buong bidyo, pare-pareho ang tono ng boses, ekspresyon, at paraan ng pagsasalita ng mga estudyanteng ini-interview—isang karaniwang palatandaan ng AI-generated speech."
+    },
+    4: {
+      title: "🔍 Palatandaan #4: AI Video Generator Watermark ('Veo')",
+      desc: "Sa kanang ibabang bahagi ng frame, makikita ang watermark na 'Veo' na nagpapahiwatig na ang eksena ay nilikha gamit ang generative AI video tool at hindi totoong kuha ng kamera."
+    },
+    5: {
+      title: "🔍 Palatandaan #5: Bias at Kawalan ng Ebidensya",
+      desc: "Puro pare-parehong opinyon laban sa impeachment ang ipinapakita nang walang anumang beripikadong ebidensya—malinaw na may motibong mangumbinsi at manipulahin ang opinyon ng publiko."
+    }
+  };
+
+  function inspectClue(num, btn) {
+    document.querySelectorAll('.hotspot').forEach(h => h.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('clue-title').textContent = clues[num].title;
+    document.getElementById('clue-desc').textContent = clues[num].desc;
+  }
+
+  // 4-Step Walkthrough Tabs
+  function showStep(stepNum, tabBtn) {
+    document.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+    tabBtn.classList.add('active');
+    document.getElementById('step-' + stepNum).classList.add('active');
+  }
+
+  // Checklist Progress
+  function checkProgress() {
+    const checks = document.querySelectorAll('.mil-check');
+    const allChecked = Array.from(checks).every(c => c.checked);
+    document.getElementById('badge-earned').style.display = allChecked ? 'block' : 'none';
+  }
+
+  // Quick Quiz Feedback
+  function answerQuiz(btn, isCorrect, feedbackId) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.quiz-btn').forEach(b => {
+      b.classList.remove('correct', 'wrong');
+    });
+    const fb = document.getElementById(feedbackId);
+    if (isCorrect) {
+      btn.classList.add('correct');
+      fb.style.color = '#15803D';
+      fb.textContent = '✓ Tama! Mapanuring hakbang iyan laban sa pekeng midya.';
+    } else {
+      btn.classList.add('wrong');
+      fb.style.color = '#B91C1C';
+      fb.textContent = '✗ Subukan muli! Balikan ang 4 na hakbang sa pagsusuri.';
+    }
+  }
+</script>
+
+</body>
+</html>
